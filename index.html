@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurevia — Learn Crypto the Right Way</title>
+  <meta name="description" content="Master Bitcoin, Ethereum, Solana, Blockchain and Web3 with personalized AI guidance. The smartest crypto learning platform." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Aurevia — Learn Crypto the Right Way" />
+  <meta property="og:description" content="Master Bitcoin, Ethereum, Solana, Blockchain and Web3 with personalized AI guidance." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #09090B;
+      --card: #141418;
+      --card2: #18181d;
+      --primary: #5B7FFF;
+      --accent: #7B61FF;
+      --border: rgba(255,255,255,0.07);
+      --text: #FAFAFA;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================== LOADER ===================== */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hide { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #5B7FFF 0%, #7B61FF 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: logoPulse 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 40px rgba(91,127,255,0.5));
+    }
+    @keyframes logoPulse {
+      0%, 100% { filter: drop-shadow(0 0 30px rgba(91,127,255,0.4)); }
+      50% { filter: drop-shadow(0 0 60px rgba(91,127,255,0.8)); }
+    }
+
+    .loader-ring {
+      width: 80px;
+      height: 80px;
+      border: 2px solid var(--border);
+      border-top: 2px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loader-bar-wrap {
+      width: 240px;
+      height: 3px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 99px;
+      animation: loadBar 8s linear forwards;
+    }
+    @keyframes loadBar { from { width: 0%; } to { width: 100%; } }
+
+    .loader-subtitle {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      animation: fadeInUp 0.6s ease 0.3s both;
+    }
+
+    /* ===================== NAVBAR ===================== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(9,9,11,0.75);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      padding: 0 max(24px, calc((100vw - 1200px) / 2));
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s ease;
+    }
+    .nav-logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #5B7FFF, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn-ghost:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      border: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 0 0 rgba(91,127,255,0);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px rgba(91,127,255,0.35);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-muted);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      right: 0;
+      background: rgba(9,9,11,0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 24px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--text); }
+    .mobile-menu a:last-of-type { border: none; }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px max(24px, calc((100vw - 1200px) / 2)) 80px;
+      gap: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: -100px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(91,127,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(123,97,255,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { flex: 1; max-width: 560px; z-index: 1; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(91,127,255,0.1);
+      border: 1px solid rgba(91,127,255,0.25);
+      color: #a5b4fc;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 28px;
+      animation: fadeInUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '●'; font-size: 8px; color: var(--primary); animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 22px;
+      animation: fadeInUp 0.6s ease 0.1s both;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--accent), #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 460px;
+      margin-bottom: 36px;
+      animation: fadeInUp 0.6s ease 0.2s both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.6s ease 0.3s both;
+    }
+    .btn-lg {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.25s ease;
+      border: none;
+    }
+    .btn-lg.primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(91,127,255,0.3);
+    }
+    .btn-lg.primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(91,127,255,0.45); }
+    .btn-lg.secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-lg.secondary:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 44px;
+      animation: fadeInUp 0.6s ease 0.4s both;
+    }
+    .hero-stat-item { display: flex; flex-direction: column; }
+    .hero-stat-value { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; }
+    .hero-stat-label { font-size: 0.8125rem; color: var(--text-muted); }
+
+    /* Hero dashboard */
+    .hero-visual {
+      flex: 1;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      animation: fadeInUp 0.7s ease 0.2s both;
+    }
+    .dashboard-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .dashboard-title { font-size: 0.8125rem; color: var(--text-muted); font-weight: 500; }
+    .portfolio-value { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.03em; }
+    .portfolio-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(34,197,94,0.12);
+      color: var(--green);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .chart-area {
+      height: 120px;
+      margin: 0 -8px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chart-svg { width: 100%; height: 100%; }
+    .chart-line {
+      fill: none;
+      stroke: url(#chartGrad);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: drawLine 2s ease forwards;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    .chart-fill {
+      fill: url(#fillGrad);
+      animation: fadeIn 1.5s ease 0.5s both;
+    }
+    .crypto-tickers { display: flex; flex-direction: column; gap: 8px; }
+    .ticker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .ticker-row:hover { background: rgba(255,255,255,0.06); }
+    .ticker-info { display: flex; align-items: center; gap: 10px; }
+    .ticker-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .ticker-icon.btc { background: rgba(247,147,26,0.15); color: #f7931a; }
+    .ticker-icon.eth { background: rgba(98,126,234,0.15); color: #627eea; }
+    .ticker-icon.sol { background: rgba(153,69,255,0.15); color: #9945ff; }
+    .ticker-name { font-weight: 600; font-size: 0.875rem; }
+    .ticker-sub { font-size: 0.75rem; color: var(--text-muted); }
+    .ticker-right { text-align: right; }
+    .ticker-price { font-size: 0.875rem; font-weight: 600; }
+    .ticker-change { font-size: 0.75rem; font-weight: 600; }
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+
+    /* Floating coins */
+    .float-coin {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.875rem;
+      border: 1px solid;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .float-btc {
+      width: 52px; height: 52px;
+      background: rgba(247,147,26,0.1);
+      border-color: rgba(247,147,26,0.3);
+      color: #f7931a;
+      top: -18px; right: 40px;
+      animation: floatUp 4s ease-in-out infinite;
+    }
+    .float-eth {
+      width: 44px; height: 44px;
+      background: rgba(98,126,234,0.1);
+      border-color: rgba(98,126,234,0.3);
+      color: #627eea;
+      top: 60px; right: -16px;
+      animation: floatUp 5s ease-in-out 1s infinite;
+    }
+    .float-sol {
+      width: 40px; height: 40px;
+      background: rgba(153,69,255,0.1);
+      border-color: rgba(153,69,255,0.3);
+      color: #9945ff;
+      bottom: 60px; left: -14px;
+      animation: floatUp 4.5s ease-in-out 0.5s infinite;
+    }
+    @keyframes floatUp { 0%,100%{transform:translateY(0px);} 50%{transform:translateY(-12px);} }
+
+    /* ===================== SECTIONS ===================== */
+    section { padding: 96px max(24px, calc((100vw - 1200px) / 2)); }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-label::before { content: ''; width: 18px; height: 2px; background: var(--primary); border-radius: 1px; }
+    .section-title {
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1.0625rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 56px;
+    }
+    .section-center { text-align: center; }
+    .section-center .section-label { justify-content: center; }
+    .section-center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ===================== WHY AUREVIA ===================== */
+    #why { background: linear-gradient(180deg, var(--bg) 0%, #0d0d12 50%, var(--bg) 100%); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(circle at 30% 30%, rgba(91,127,255,0.08), transparent 60%);
+    }
+    .feature-card:hover {
+      border-color: rgba(91,127,255,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(91,127,255,0.1);
+      border: 1px solid rgba(91,127,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.375rem;
+      margin-bottom: 18px;
+    }
+    .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .card-text { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ===================== ROADMAP ===================== */
+    #roadmap { background: var(--bg); }
+    .roadmap-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      width: fit-content;
+    }
+    .roadmap-tab {
+      padding: 8px 24px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .roadmap-tab.active { background: var(--primary); color: #fff; }
+    .roadmap-tab:hover:not(.active) { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .roadmap-content { display: none; }
+    .roadmap-content.active { display: block; animation: fadeInUp 0.3s ease both; }
+
+    .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .roadmap-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .roadmap-item:hover {
+      border-color: rgba(91,127,255,0.3);
+      background: rgba(91,127,255,0.05);
+      transform: translateX(4px);
+    }
+    .roadmap-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(91,127,255,0.6);
+    }
+    .roadmap-text { font-size: 0.9rem; font-weight: 500; }
+
+    /* ===================== AI MENTOR ===================== */
+    #mentor { background: linear-gradient(180deg, var(--bg) 0%, #0d0d12 100%); }
+    .mentor-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .mentor-info { padding-top: 20px; }
+    .mentor-info .section-title { margin-bottom: 16px; }
+    .mentor-features { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .mentor-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .mentor-feat-icon { font-size: 1.25rem; flex-shrink: 0; }
+    .mentor-feat-title { font-weight: 600; font-size: 0.875rem; margin-bottom: 3px; }
+    .mentor-feat-desc { font-size: 0.8125rem; color: var(--text-muted); }
+
+    .chat-window {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+    }
+    .chat-header {
+      background: rgba(91,127,255,0.08);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chat-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .chat-name { font-size: 0.875rem; font-weight: 600; }
+    .chat-status { font-size: 0.75rem; color: var(--green); }
+    .chat-online { display: flex; align-items: center; gap: 5px; }
+    .chat-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: blink 2s infinite; }
+    .chat-messages { padding: 20px; display: flex; flex-direction: column; gap: 16px; min-height: 300px; max-height: 360px; overflow-y: auto; }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .msg { display: flex; flex-direction: column; gap: 4px; max-width: 82%; }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.ai { align-self: flex-start; align-items: flex-start; }
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .msg.user .msg-bubble {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.ai .msg-bubble {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-time { font-size: 0.7rem; color: var(--text-dim); }
+
+    .chat-suggestions { padding: 12px 20px 6px; border-top: 1px solid var(--border); }
+    .chat-suggestions p { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 8px; }
+    .suggestion-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: rgba(91,127,255,0.08);
+      border: 1px solid rgba(91,127,255,0.2);
+      color: #a5b4fc;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .chip:hover { background: rgba(91,127,255,0.15); border-color: rgba(91,127,255,0.4); color: var(--text); }
+
+    .chat-input-area {
+      display: flex;
+      gap: 8px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+    }
+    .chat-input {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.875rem;
+      font-family: inherit;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .chat-input:focus { border-color: rgba(91,127,255,0.4); }
+    .chat-input::placeholder { color: var(--text-dim); }
+    .chat-send {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 1rem;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .chat-send:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(91,127,255,0.4); }
+
+    .typing-indicator {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      border-bottom-left-radius: 4px;
+      width: fit-content;
+    }
+    .typing-indicator.visible { display: flex; }
+    .typing-dot {
+      width: 7px; height: 7px;
+      background: var(--text-muted);
+      border-radius: 50%;
+      animation: typingBounce 1.2s ease infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingBounce { 0%,60%,100%{transform:translateY(0);} 30%{transform:translateY(-8px);} }
+
+    /* ===================== SIMULATOR ===================== */
+    #simulator { background: var(--bg); }
+    .simulator-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .simulator-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .form-group { margin-bottom: 22px; }
+    .form-label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 8px; }
+    .form-sub { font-size: 0.8125rem; color: var(--text-muted); margin-top: 3px; }
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.9375rem;
+      font-family: inherit;
+      font-weight: 600;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { border-color: rgba(91,127,255,0.5); box-shadow: 0 0 0 3px rgba(91,127,255,0.1); }
+    .form-input::placeholder { color: var(--text-dim); font-weight: 400; }
+
+    .slider-wrap { margin-top: 10px; }
+    .range-input {
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(to right, var(--primary) 0%, var(--primary) var(--val, 30%), rgba(255,255,255,0.1) var(--val, 30%), rgba(255,255,255,0.1) 100%);
+      outline: none;
+    }
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3), 0 0 0 3px rgba(91,127,255,0.3);
+      transition: box-shadow 0.2s;
+    }
+    .range-input::-webkit-slider-thumb:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.3), 0 0 0 5px rgba(91,127,255,0.4); }
+
+    .btn-calc {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.25s;
+      margin-top: 4px;
+    }
+    .btn-calc:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(91,127,255,0.4); }
+
+    .sim-results {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .sim-result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+    .sim-result-card.highlight {
+      background: linear-gradient(135deg, rgba(91,127,255,0.08), rgba(123,97,255,0.08));
+      border-color: rgba(91,127,255,0.25);
+    }
+    .sim-result-label { font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
+    .sim-result-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      transition: all 0.5s ease;
+    }
+    .sim-result-value.green { color: var(--green); }
+    .sim-result-sub { font-size: 0.8125rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* ===================== QUIZ ===================== */
+    #quiz { background: linear-gradient(180deg, var(--bg) 0%, #0d0d12 50%, var(--bg) 100%); }
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .quiz-progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 32px;
+    }
+    .quiz-prog-dot {
+      height: 4px;
+      flex: 1;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.4s;
+    }
+    .quiz-prog-dot.done { background: var(--primary); }
+    .quiz-prog-dot.current { background: rgba(91,127,255,0.5); }
+
+    .quiz-question { font-size: 1.1875rem; font-weight: 700; margin-bottom: 24px; line-height: 1.4; }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--text);
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .quiz-option:hover:not(:disabled) { border-color: rgba(91,127,255,0.35); background: rgba(91,127,255,0.06); }
+    .quiz-option.correct { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.4); color: var(--green); }
+    .quiz-option.wrong { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.4); color: var(--red); }
+    .quiz-option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+    }
+    .quiz-counter { font-size: 0.875rem; color: var(--text-muted); }
+    .btn-quiz {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-quiz:hover { background: #4a6ef5; }
+    .btn-quiz:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .quiz-result { text-align: center; padding: 20px 0; animation: fadeInUp 0.5s ease both; }
+    .quiz-score { font-size: 4rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.04em; }
+    .quiz-result-text { font-size: 1.25rem; font-weight: 700; margin: 8px 0; }
+    .quiz-result-sub { color: var(--text-muted); font-size: 0.9375rem; margin-bottom: 24px; }
+    .btn-retry {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-retry:hover { background: rgba(255,255,255,0.12); }
+
+    /* ===================== INSIGHTS ===================== */
+    #insights { background: var(--bg); }
+    .insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .insight-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .insight-card:hover {
+      border-color: rgba(91,127,255,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .insight-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .insight-body { padding: 20px; }
+    .insight-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .insight-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(91,127,255,0.12);
+      color: #a5b4fc;
+    }
+    .insight-read { font-size: 0.75rem; color: var(--text-dim); }
+    .insight-title { font-size: 0.9375rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+    .insight-preview { font-size: 0.8375rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ===================== TESTIMONIALS ===================== */
+    #testimonials { background: linear-gradient(180deg, var(--bg) 0%, #0d0d12 100%); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.3s ease;
+    }
+    .testi-card:hover {
+      border-color: rgba(91,127,255,0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.2);
+    }
+    .testi-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testi-text { font-size: 0.9375rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .testi-name { font-weight: 700; font-size: 0.875rem; }
+    .testi-role { font-size: 0.8rem; color: var(--text-dim); }
+
+    /* ===================== FAQ ===================== */
+    #faq { background: var(--bg); }
+    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: rgba(91,127,255,0.25); }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.3s ease;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer-inner {
+      padding: 0 24px 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* ===================== NEWSLETTER ===================== */
+    #newsletter {
+      background: linear-gradient(135deg, rgba(91,127,255,0.06) 0%, rgba(123,97,255,0.06) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .newsletter-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .newsletter-inner .section-title { margin-bottom: 10px; }
+    .newsletter-inner .section-sub { margin-bottom: 32px; }
+    .newsletter-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; }
+    .newsletter-input {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .newsletter-input:focus { border-color: rgba(91,127,255,0.5); }
+    .newsletter-input::placeholder { color: var(--text-dim); }
+    .btn-subscribe {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 12px 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s;
+    }
+    .btn-subscribe:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(91,127,255,0.4); }
+    .newsletter-note { font-size: 0.78rem; color: var(--text-dim); margin-top: 12px; }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      padding: 56px max(24px, calc((100vw - 1200px) / 2)) 36px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: flex;
+      gap: 80px;
+      margin-bottom: 48px;
+    }
+    .footer-brand { flex: 1.5; }
+    .footer-logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #5B7FFF, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .footer-desc { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; max-width: 300px; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 20px; }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { background: rgba(255,255,255,0.1); color: var(--text); border-color: rgba(255,255,255,0.15); }
+
+    .footer-col { flex: 1; }
+    .footer-col-title { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 0.8125rem; color: var(--text-dim); }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a { font-size: 0.8125rem; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--text-muted); }
+
+    /* ===================== SCROLL REVEAL ===================== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+    /* ===================== CONFETTI ===================== */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9998;
+      border-radius: 2px;
+      animation: confettiFall 3s ease-in forwards;
+    }
+    @keyframes confettiFall {
+      0% { opacity:1; transform: translateY(-10vh) rotate(0deg); }
+      100% { opacity:0; transform: translateY(110vh) rotate(720deg); }
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1024px) {
+      .hero { flex-direction: column; gap: 56px; padding-bottom: 60px; }
+      .hero-content { max-width: 100%; }
+      .hero-visual { max-width: 100%; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .mentor-layout { grid-template-columns: 1fr; }
+      .simulator-wrap { grid-template-columns: 1fr; }
+      .insights-grid { grid-template-columns: repeat(2, 1fr); }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { flex-wrap: wrap; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn-ghost { display: none; }
+      .hamburger { display: flex; }
+      .hero { min-height: auto; padding-top: 90px; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-stats { gap: 20px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .insights-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .footer-top { flex-direction: column; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      section { padding-top: 64px; padding-bottom: 64px; }
+    }
+    @media (max-width: 480px) {
+      .roadmap-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Aurevia</div>
+  <div class="loader-ring"></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <p class="loader-subtitle">Preparing your AI learning experience...</p>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Aurevia</a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Aurevia</a></li>
+    <li><a href="#roadmap">Learn</a></li>
+    <li><a href="#mentor">AI Mentor</a></li>
+    <li><a href="#simulator">Simulator</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#faq">Pricing</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost">Log in</button>
+    <button class="btn-primary">Get Started</button>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#why" onclick="closeMobileMenu()">Why Aurevia</a>
+  <a href="#roadmap" onclick="closeMobileMenu()">Learn</a>
+  <a href="#mentor" onclick="closeMobileMenu()">AI Mentor</a>
+  <a href="#simulator" onclick="closeMobileMenu()">Simulator</a>
+  <a href="#quiz" onclick="closeMobileMenu()">Quiz</a>
+  <a href="#insights" onclick="closeMobileMenu()">Insights</a>
+  <a href="#faq" onclick="closeMobileMenu()">Pricing</a>
+  <a href="#" onclick="closeMobileMenu()" style="color:var(--primary);font-weight:700;">Get Started Free →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Powered by adaptive AI</div>
+    <h1>Learn Crypto<br /><span>The Right Way.</span></h1>
+    <p class="hero-sub">Master Bitcoin, Ethereum, Solana, Blockchain and Web3 with personalized AI guidance. Built for curious minds who take their financial future seriously.</p>
+    <div class="hero-actions">
+      <button class="btn-lg primary" onclick="scrollTo('#mentor')">Start Learning</button>
+      <button class="btn-lg secondary" onclick="scrollTo('#roadmap')">Explore Courses</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <span class="hero-stat-value" style="color:var(--primary)">142K+</span>
+        <span class="hero-stat-label">Active learners</span>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-value">98%</span>
+        <span class="hero-stat-label">Completion rate</span>
+      </div>
+      <div class="hero-stat-item">
+        <span class="hero-stat-value">4.9★</span>
+        <span class="hero-stat-label">Average rating</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="dashboard-card" style="position:relative;">
+      <div class="float-coin float-btc">₿</div>
+      <div class="float-coin float-eth">Ξ</div>
+      <div class="float-coin float-sol">◎</div>
+      <div class="dashboard-header">
+        <div>
+          <div class="dashboard-title">Portfolio Overview</div>
+          <div class="portfolio-value">$24,381.50</div>
+        </div>
+        <div class="portfolio-change">▲ +6.84%</div>
+      </div>
+      <div class="chart-area">
+        <svg class="chart-svg" viewBox="0 0 420 120" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="chartGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5B7FFF"/>
+              <stop offset="100%" stop-color="#7B61FF"/>
+            </linearGradient>
+            <linearGradient id="fillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#5B7FFF" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#5B7FFF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="chart-fill" d="M0 100 L40 85 L80 90 L120 70 L160 72 L200 55 L240 58 L280 40 L320 35 L360 20 L420 15 L420 120 L0 120 Z"/>
+          <path class="chart-line" d="M0 100 L40 85 L80 90 L120 70 L160 72 L200 55 L240 58 L280 40 L320 35 L360 20 L420 15"/>
+        </svg>
+      </div>
+      <div class="crypto-tickers">
+        <div class="ticker-row">
+          <div class="ticker-info">
+            <div class="ticker-icon btc">₿</div>
+            <div><div class="ticker-name">Bitcoin</div><div class="ticker-sub">BTC</div></div>
+          </div>
+          <div class="ticker-right">
+            <div class="ticker-price" id="btcPrice">$67,420</div>
+            <div class="ticker-change up" id="btcChange">+2.41%</div>
+          </div>
+        </div>
+        <div class="ticker-row">
+          <div class="ticker-info">
+            <div class="ticker-icon eth">Ξ</div>
+            <div><div class="ticker-name">Ethereum</div><div class="ticker-sub">ETH</div></div>
+          </div>
+          <div class="ticker-right">
+            <div class="ticker-price" id="ethPrice">$3,541</div>
+            <div class="ticker-change up" id="ethChange">+1.87%</div>
+          </div>
+        </div>
+        <div class="ticker-row">
+          <div class="ticker-info">
+            <div class="ticker-icon sol">◎</div>
+            <div><div class="ticker-name">Solana</div><div class="ticker-sub">SOL</div></div>
+          </div>
+          <div class="ticker-right">
+            <div class="ticker-price" id="solPrice">$178.30</div>
+            <div class="ticker-change down" id="solChange">-0.93%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY AUREVIA -->
+<section id="why">
+  <div class="section-center">
+    <div class="section-label">Why Aurevia</div>
+    <h2 class="section-title reveal">Why thousands choose Aurevia</h2>
+    <p class="section-sub reveal">Everything you need to go from crypto-curious to confidently knowledgeable — without the noise, the hype, or the guesswork.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="feature-card reveal">
+      <div class="card-icon">🤖</div>
+      <div class="card-title">AI Mentor</div>
+      <p class="card-text">Ask anything, anytime. Your AI mentor explains complex concepts in plain language, adapts to your knowledge level, and remembers your progress across sessions.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="card-icon">🗺️</div>
+      <div class="card-title">Personal Learning Path</div>
+      <p class="card-text">No two learners are alike. Aurevia builds a tailored curriculum based on your goals, experience, and pace — so you learn what actually matters to you.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Interactive Quizzes</div>
+      <p class="card-text">Bite-sized knowledge checks that reinforce what you've learned. Immediate feedback, detailed explanations, and progress tracking keep you sharp.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-1">
+      <div class="card-icon">📈</div>
+      <div class="card-title">Trading Simulator</div>
+      <p class="card-text">Practice trading strategies with real market data and zero financial risk. Learn to read charts, manage positions, and understand volatility before touching real capital.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-2">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">Market Psychology</div>
+      <p class="card-text">Master the emotional side of investing. Understand FOMO, FUD, herd behavior, and cognitive biases — the skills that separate disciplined investors from gamblers.</p>
+    </div>
+    <div class="feature-card reveal reveal-delay-3">
+      <div class="card-icon">⛓️</div>
+      <div class="card-title">Blockchain Academy</div>
+      <p class="card-text">Go beyond prices and tickers. Understand how blockchains actually work — consensus, cryptography, smart contracts, and why decentralization matters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING ROADMAP -->
+<section id="roadmap">
+  <div>
+    <div class="section-label">Learning Roadmap</div>
+    <h2 class="section-title reveal">Your structured path to mastery</h2>
+    <p class="section-sub reveal">Whether you're just getting started or ready to go deep, Aurevia has a clear path forward.</p>
+  </div>
+  <div class="roadmap-tabs reveal">
+    <button class="roadmap-tab active" onclick="switchTab('beginner', this)">Beginner</button>
+    <button class="roadmap-tab" onclick="switchTab('intermediate', this)">Intermediate</button>
+    <button class="roadmap-tab" onclick="switchTab('advanced', this)">Advanced</button>
+  </div>
+  <div class="roadmap-content active" id="tab-beginner">
+    <div class="roadmap-grid">
+      <div class="roadmap-item"><div class="roadmap-dot"></div><span class="roadmap-text">What is a Wallet?</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot"></div><span class="roadmap-text">Crypto Security 101</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot"></div><span class="roadmap-text">Understanding Bitcoin</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot"></div><span class="roadmap-text">Ethereum Explained</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot"></div><span class="roadmap-text">Intro to Solana</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot"></div><span class="roadmap-text">How Blockchain Works</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot"></div><span class="roadmap-text">Buying Your First Crypto</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot"></div><span class="roadmap-text">Avoiding Common Scams</span></div>
+    </div>
+  </div>
+  <div class="roadmap-content" id="tab-intermediate">
+    <div class="roadmap-grid">
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#7B61FF"></div><span class="roadmap-text">Decentralized Finance (DeFi)</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#7B61FF"></div><span class="roadmap-text">NFTs and Digital Ownership</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#7B61FF"></div><span class="roadmap-text">Stablecoins & Pegs</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#7B61FF"></div><span class="roadmap-text">Using DEXes Safely</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#7B61FF"></div><span class="roadmap-text">Liquidity Pools & Yield</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#7B61FF"></div><span class="roadmap-text">Layer 2 Networks</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#7B61FF"></div><span class="roadmap-text">Smart Contract Basics</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#7B61FF"></div><span class="roadmap-text">Portfolio Diversification</span></div>
+    </div>
+  </div>
+  <div class="roadmap-content" id="tab-advanced">
+    <div class="roadmap-grid">
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#a78bfa"></div><span class="roadmap-text">Trading Strategies</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#a78bfa"></div><span class="roadmap-text">Risk Management</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#a78bfa"></div><span class="roadmap-text">Technical Analysis</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#a78bfa"></div><span class="roadmap-text">On-Chain Analytics</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#a78bfa"></div><span class="roadmap-text">Derivatives & Futures</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#a78bfa"></div><span class="roadmap-text">Portfolio Management</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#a78bfa"></div><span class="roadmap-text">Crypto Tax Strategy</span></div>
+      <div class="roadmap-item"><div class="roadmap-dot" style="background:#a78bfa"></div><span class="roadmap-text">Institutional Frameworks</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI MENTOR -->
+<section id="mentor">
+  <div class="mentor-layout">
+    <div class="mentor-info">
+      <div class="section-label">AI Mentor</div>
+      <h2 class="section-title reveal">Your personal crypto guide, always available</h2>
+      <p class="section-sub reveal" style="margin-bottom:0;">No judgment, no jargon. Ask your Aurevia AI Mentor anything — from first-principles explanations to nuanced market analysis.</p>
+      <div class="mentor-features reveal">
+        <div class="mentor-feat">
+          <div class="mentor-feat-icon">💬</div>
+          <div>
+            <div class="mentor-feat-title">Conversational learning</div>
+            <div class="mentor-feat-desc">Ask follow-up questions. The AI remembers context within your session.</div>
+          </div>
+        </div>
+        <div class="mentor-feat">
+          <div class="mentor-feat-icon">🎯</div>
+          <div>
+            <div class="mentor-feat-title">Adapts to your level</div>
+            <div class="mentor-feat-desc">Beginner or experienced — the mentor matches your vocabulary and depth preference.</div>
+          </div>
+        </div>
+        <div class="mentor-feat">
+          <div class="mentor-feat-icon">🔒</div>
+          <div>
+            <div class="mentor-feat-title">Fact-checked responses</div>
+            <div class="mentor-feat-desc">Educational content grounded in verified blockchain knowledge, not speculation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="chat-window">
+        <div class="chat-header">
+          <div class="chat-avatar">🤖</div>
+          <div>
+            <div class="chat-name">Aurevia AI Mentor</div>
+            <div class="chat-online"><div class="chat-dot"></div><span class="chat-status">Online — ready to help</span></div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg ai">
+            <div class="msg-bubble">Hi! I'm your Aurevia AI Mentor. I can explain anything about crypto, blockchain, and Web3 — in plain English. What would you like to learn today?</div>
+            <div class="msg-time">just now</div>
+          </div>
+        </div>
+        <div class="chat-suggestions">
+          <p>Suggested questions</p>
+          <div class="suggestion-chips">
+            <button class="chip" onclick="sendChip(this)">What is Bitcoin?</button>
+            <button class="chip" onclick="sendChip(this)">How does Blockchain work?</button>
+            <button class="chip" onclick="sendChip(this)">What is DeFi?</button>
+            <button class="chip" onclick="sendChip(this)">How does Ethereum work?</button>
+            <button class="chip" onclick="sendChip(this)">How do I avoid crypto scams?</button>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Ask anything about crypto..." onkeydown="if(event.key==='Enter')sendMessage()" />
+          <button class="chat-send" onclick="sendMessage()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATOR -->
+<section id="simulator">
+  <div class="section-label">Simulator</div>
+  <h2 class="section-title reveal">Investment simulator</h2>
+  <p class="section-sub reveal">See the potential of your investment without any real risk. Understand how price changes affect returns.</p>
+  <div class="simulator-wrap">
+    <div class="simulator-form reveal">
+      <div class="form-group">
+        <label class="form-label">Investment Amount (USD)</label>
+        <input type="number" class="form-input" id="simAmount" placeholder="e.g. 1000" value="1000" oninput="updateSim()" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Asset <span style="color:var(--text-dim);font-weight:400;">(Simulated)</span></label>
+        <select class="form-input" id="simAsset" onchange="updateSim()" style="cursor:pointer;">
+          <option value="btc">Bitcoin (BTC)</option>
+          <option value="eth">Ethereum (ETH)</option>
+          <option value="sol">Solana (SOL)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Price Increase: <span id="sliderVal" style="color:var(--primary)">30%</span></label>
+        <div class="slider-wrap">
+          <input type="range" class="range-input" id="simPercent" min="-95" max="500" value="30" oninput="updateSim()" />
+        </div>
+        <div class="form-sub">Drag to simulate market movement</div>
+      </div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label class="form-label">Time Horizon</label>
+        <select class="form-input" id="simTime" onchange="updateSim()" style="cursor:pointer;">
+          <option value="1">1 Month</option>
+          <option value="3">3 Months</option>
+          <option value="6" selected>6 Months</option>
+          <option value="12">1 Year</option>
+          <option value="36">3 Years</option>
+        </select>
+      </div>
+      <button class="btn-calc" onclick="updateSim()">Calculate Returns</button>
+    </div>
+    <div class="sim-results reveal reveal-delay-2">
+      <div class="sim-result-card highlight">
+        <div class="sim-result-label">Final Portfolio Value</div>
+        <div class="sim-result-value" id="simFinal">$1,300.00</div>
+        <div class="sim-result-sub" id="simTimeLabel">After 6 months</div>
+      </div>
+      <div class="sim-result-card">
+        <div class="sim-result-label">Profit / Loss</div>
+        <div class="sim-result-value green" id="simProfit">+$300.00</div>
+        <div class="sim-result-sub" id="simProfitNote">Based on 30% price increase</div>
+      </div>
+      <div class="sim-result-card">
+        <div class="sim-result-label">Return on Investment</div>
+        <div class="sim-result-value" id="simROI" style="color:var(--primary)">30.00%</div>
+        <div class="sim-result-sub">Total ROI on your investment</div>
+      </div>
+      <div style="background:rgba(91,127,255,0.06);border:1px solid rgba(91,127,255,0.15);border-radius:12px;padding:16px;">
+        <p style="font-size:0.8rem;color:var(--text-dim);line-height:1.6;">⚠️ This simulator is for educational purposes only. Past performance does not guarantee future results. Always invest responsibly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-center">
+    <div class="section-label">Knowledge Check</div>
+    <h2 class="section-title reveal">Test Your Crypto Knowledge</h2>
+    <p class="section-sub reveal">Five questions, instant feedback. Score above 80% and earn your spot on the leaderboard.</p>
+  </div>
+  <div class="quiz-card reveal">
+    <div id="quizContainer"></div>
+  </div>
+</section>
+
+<!-- LATEST INSIGHTS -->
+<section id="insights">
+  <div class="section-label">Latest Insights</div>
+  <h2 class="section-title reveal">What's happening in crypto</h2>
+  <p class="section-sub reveal">AI-summarized articles on the topics that matter most. No noise, no hype — just signal.</p>
+  <div class="insights-grid">
+    <div class="insight-card reveal">
+      <div class="insight-img" style="background:linear-gradient(135deg,rgba(247,147,26,0.12),rgba(91,127,255,0.08));">₿</div>
+      <div class="insight-body">
+        <div class="insight-meta">
+          <span class="insight-tag">Bitcoin</span>
+          <span class="insight-read">5 min read</span>
+        </div>
+        <div class="insight-title">Why Bitcoin's Fixed Supply Makes It a Unique Store of Value</div>
+        <p class="insight-preview">With only 21 million BTC ever to exist, Bitcoin's programmatic scarcity stands in stark contrast to central bank monetary policy. Here's why that matters for long-term holders.</p>
+      </div>
+    </div>
+    <div class="insight-card reveal reveal-delay-1">
+      <div class="insight-img" style="background:linear-gradient(135deg,rgba(98,126,234,0.12),rgba(123,97,255,0.08));">Ξ</div>
+      <div class="insight-body">
+        <div class="insight-meta">
+          <span class="insight-tag">Ethereum</span>
+          <span class="insight-read">7 min read</span>
+        </div>
+        <div class="insight-title">Ethereum's Proof-of-Stake Transition: What Changed and What Didn't</div>
+        <p class="insight-preview">The Merge reduced Ethereum's energy consumption by over 99%. But staking mechanics, validator dynamics, and issuance schedules work differently than many people expect.</p>
+      </div>
+    </div>
+    <div class="insight-card reveal reveal-delay-2">
+      <div class="insight-img" style="background:linear-gradient(135deg,rgba(153,69,255,0.12),rgba(91,127,255,0.08));">◎</div>
+      <div class="insight-body">
+        <div class="insight-meta">
+          <span class="insight-tag">DeFi</span>
+          <span class="insight-read">6 min read</span>
+        </div>
+        <div class="insight-title">The Real Risks of Yield Farming (That No One Talks About)</div>
+        <p class="insight-preview">Impermanent loss, smart contract exploits, and inflationary token emissions can quietly erode returns even as APY numbers look attractive. A sober look at DeFi's hidden costs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-center">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title reveal">Learners who changed how they think about money</h2>
+    <p class="section-sub reveal" style="margin-bottom:48px;">Real people. Real progress. No paid endorsements.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I spent months trying to understand DeFi through YouTube and Reddit — always leaving more confused than before. Aurevia's AI Mentor explained liquidity pools to me in 10 minutes. The clarity is unreal."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#5B7FFF,#7B61FF);">MR</div>
+        <div>
+          <div class="testi-name">Marcus Reid</div>
+          <div class="testi-role">Software engineer, London</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The trading simulator is what sold me. I'd been scared to touch crypto for years. After a few weeks practicing with Aurevia's simulator, I made my first real trade with actual confidence — and it paid off."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#f7931a,#f59e0b);">SL</div>
+        <div>
+          <div class="testi-name">Sofia Langström</div>
+          <div class="testi-role">Marketing director, Stockholm</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"What I appreciate most is that Aurevia doesn't push any coins or hype cycles. It taught me to think critically about projects, understand on-chain data, and stop following influencers blindly."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a);">AK</div>
+        <div>
+          <div class="testi-name">Aditya Krishnan</div>
+          <div class="testi-role">Finance analyst, Bangalore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-center" style="margin-bottom:48px;">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title reveal">Questions we hear often</h2>
+    <p class="section-sub reveal">If something's still unclear, your AI Mentor can answer anything in the chat above.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-question">Do I need any prior knowledge to start?
+        <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Not at all. Aurevia is designed to meet you wherever you are. Our beginner path starts from the absolute basics — what cryptocurrency even is, why it exists, and how to keep it safe — before moving into more nuanced territory. The AI Mentor adapts its explanations to your level automatically.</div></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-question">Is Aurevia free to use?
+        <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Aurevia offers a generous free tier that includes the full beginner curriculum, limited AI Mentor access, and the investment simulator. Our Pro plan ($12/month) unlocks unlimited AI Mentor conversations, the advanced trading simulation, on-chain analytics modules, and priority support. Cancel anytime.</div></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-question">Does Aurevia give financial advice?
+        <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">No — and we're proud of that. Aurevia is a crypto education platform, not a financial advisor. We teach you how markets work, how to evaluate projects critically, and how to make informed decisions. We never tell you what to buy or sell. All investment decisions are yours alone.</div></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-question">How is the AI Mentor different from just Googling things?
+        <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Google gives you thousands of results, many contradictory, most full of ads or affiliate links. Aurevia's AI Mentor gives you one clear, reliable answer calibrated to your specific question and level. You can ask follow-up questions, go deeper on any point, and get explanations rebuilt on the fly based on what clicked and what didn't.</div></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-question">How often is the content updated?
+        <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Crypto moves fast, and so do we. Our editorial team reviews curriculum content weekly, and new modules are added monthly. The Insights section is refreshed daily with AI-summarized coverage of meaningful developments — filtered to remove noise, price speculation, and clickbait.</div></div>
+    </div>
+    <div class="faq-item reveal" onclick="toggleFaq(this)">
+      <button class="faq-question">Can I access Aurevia on mobile?
+        <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7.5l5 5 5-5"/></svg>
+      </button>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes — Aurevia is fully responsive and works beautifully on any device. We're also building native iOS and Android apps, expected in Q3. Sign up for our newsletter to be notified at launch.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-label" style="justify-content:center;">Stay ahead</div>
+    <h2 class="section-title reveal">Stay ahead in crypto.</h2>
+    <p class="section-sub reveal">Weekly insights, curated learning resources, and market education — no price predictions, no shilling. Just signal.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Your email address" />
+      <button class="btn-subscribe" onclick="handleSubscribe()">Subscribe</button>
+    </div>
+    <p class="newsletter-note" id="newsletterMsg">Join 28,000+ learners. Unsubscribe any time.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">Aurevia</span>
+      <p class="footer-desc">The intelligent crypto learning platform. Built for curious, disciplined minds who want to understand digital assets — not just profit from them.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#" aria-label="Twitter">𝕏</a>
+        <a class="social-btn" href="#" aria-label="Discord">⌘</a>
+        <a class="social-btn" href="#" aria-label="LinkedIn">in</a>
+        <a class="social-btn" href="#" aria-label="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Product</div>
+      <div class="footer-links">
+        <a href="#roadmap">Courses</a>
+        <a href="#mentor">AI Mentor</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#quiz">Quizzes</a>
+        <a href="#insights">Insights</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Legal</div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Disclaimer</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Aurevia Technologies, Inc. All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===================== LOADER =====================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+    document.body.style.overflow = '';
+    initReveal();
+  }, 8000);
+});
+document.body.style.overflow = 'hidden';
+
+// ===================== HAMBURGER =====================
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('mobileMenu');
+  const ham = document.getElementById('hamburger');
+  if (!menu.contains(e.target) && !ham.contains(e.target)) {
+    menu.classList.remove('open');
+  }
+});
+
+// ===================== SMOOTH SCROLL =====================
+function scrollTo(id) {
+  const el = document.querySelector(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===================== SCROLL REVEAL =====================
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => observer.observe(el));
+}
+window.addEventListener('DOMContentLoaded', initReveal);
+
+// ===================== TICKER ANIMATION =====================
+const prices = {
+  btc: { base: 67420, el: 'btcPrice', chEl: 'btcChange' },
+  eth: { base: 3541, el: 'ethPrice', chEl: 'ethChange' },
+  sol: { base: 178.30, el: 'solPrice', chEl: 'solChange' }
+};
+function updateTickers() {
+  Object.entries(prices).forEach(([k, v]) => {
+    const change = (Math.random() - 0.49) * 0.8;
+    v.base = v.base * (1 + change / 100);
+    const formatted = v.base > 1000 ? '$' + v.base.toLocaleString('en-US', {maximumFractionDigits:0}) : '$' + v.base.toFixed(2);
+    document.getElementById(v.el).textContent = formatted;
+    const chEl = document.getElementById(v.chEl);
+    const prev = parseFloat(chEl.textContent) || 0;
+    const newCh = prev + change;
+    chEl.textContent = (newCh >= 0 ? '+' : '') + newCh.toFixed(2) + '%';
+    chEl.className = 'ticker-change ' + (newCh >= 0 ? 'up' : 'down');
+  });
+}
+setInterval(updateTickers, 3000);
+
+// ===================== RANGE SLIDER =====================
+const slider = document.getElementById('simPercent');
+function updateSliderGradient() {
+  const min = parseFloat(slider.min), max = parseFloat(slider.max), val = parseFloat(slider.value);
+  const pct = ((val - min) / (max - min)) * 100;
+  slider.style.setProperty('--val', pct + '%');
+  document.getElementById('sliderVal').textContent = (val >= 0 ? '+' : '') + val + '%';
+}
+slider.addEventListener('input', updateSliderGradient);
+updateSliderGradient();
+
+// ===================== SIMULATOR =====================
+function updateSim() {
+  updateSliderGradient();
+  const amount = parseFloat(document.getElementById('simAmount').value) || 0;
+  const pct = parseFloat(document.getElementById('simPercent').value);
+  const months = parseInt(document.getElementById('simTime').value);
+  const final = amount * (1 + pct / 100);
+  const profit = final - amount;
+  const roi = pct;
+  document.getElementById('simFinal').textContent = '$' + final.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const profEl = document.getElementById('simProfit');
+  profEl.textContent = (profit >= 0 ? '+' : '') + '$' + Math.abs(profit).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  profEl.style.color = profit >= 0 ? 'var(--green)' : 'var(--red)';
+  document.getElementById('simROI').textContent = (roi >= 0 ? '+' : '') + roi.toFixed(2) + '%';
+  document.getElementById('simROI').style.color = roi >= 0 ? 'var(--primary)' : 'var(--red)';
+  document.getElementById('simTimeLabel').textContent = 'After ' + (months >= 12 ? Math.floor(months/12) + ' year' + (months>12?'s':'') : months + ' month' + (months>1?'s':''));
+  document.getElementById('simProfitNote').textContent = 'Based on ' + (pct >= 0 ? '+' : '') + pct + '% price change';
+}
+
+// ===================== ROADMAP TABS =====================
+function switchTab(name, btn) {
+  document.querySelectorAll('.roadmap-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.roadmap-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ===================== FAQ =====================
+function toggleFaq(item) {
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ===================== AI MENTOR =====================
+const aiResponses = {
+  'what is bitcoin': "Bitcoin is a decentralized digital currency created in 2009 by the pseudonymous Satoshi Nakamoto. It runs on a peer-to-peer network with no central bank or administrator — transactions are verified by network nodes through cryptography and recorded on a public ledger called a blockchain.\n\nThink of it as digital gold: there will only ever be 21 million BTC in existence, making it programmatically scarce. Unlike a dollar, no government can print more of it.",
+  'what is blockchain': "A blockchain is a distributed ledger — imagine a spreadsheet that thousands of computers around the world maintain simultaneously. Every transaction is recorded in a 'block', and each block is linked to the one before it, forming a chain.\n\nWhat makes it powerful is that you can't alter past records without re-doing all the work after it, and you'd need to convince the majority of the network to agree. This makes blockchain records extremely tamper-resistant.",
+  'how does blockchain work': "A blockchain works in four steps:\n\n1. A transaction is requested (e.g., Alice sends 1 BTC to Bob)\n2. The transaction is broadcast to thousands of nodes\n3. Nodes validate it using known algorithms (proof of work, proof of stake, etc.)\n4. The verified transaction is bundled into a block, which is added to the chain\n\nThe entire history is public and immutable — anyone can verify any transaction ever made.",
+  'what is defi': "DeFi (Decentralized Finance) is a broad term for financial services built on blockchains — without banks, brokers, or intermediaries. Using smart contracts, you can lend, borrow, trade, and earn interest directly from your wallet.\n\nThe most common DeFi activities include: swapping tokens on decentralized exchanges (DEXes), providing liquidity to earn yield, borrowing against your crypto as collateral, and staking to secure a network.\n\nRisk note: DeFi is powerful but carries smart contract risks, liquidation risks, and impermanent loss — all worth understanding before participating.",
+  'how does ethereum work': "Ethereum is a programmable blockchain. Unlike Bitcoin (which mainly tracks who owns what), Ethereum can run code in the form of smart contracts — programs that execute automatically when conditions are met.\n\nThis makes it the backbone of DeFi, NFTs, DAOs, and most crypto applications. Ethereum uses Proof-of-Stake consensus, where validators lock up (stake) ETH as collateral to participate in validating transactions — earning rewards in return.",
+  'how do i avoid crypto scams': "The most reliable heuristics for staying safe in crypto:\n\n1. If it promises guaranteed returns, it's a scam. Crypto has no guarantees.\n2. Legitimate projects never DM you first asking for your wallet address or seed phrase.\n3. Your seed phrase is sacred — never enter it anywhere except your wallet's official recovery screen.\n4. Double-check URLs. Phishing sites mimic MetaMask, Uniswap, and exchanges with lookalike domains.\n5. Use hardware wallets (Ledger, Trezor) for anything you're not actively trading.\n6. Verify smart contracts on Etherscan before approving spending permissions."
+};
+
+function getAIResponse(question) {
+  const q = question.toLowerCase().trim();
+  for (const [key, value] of Object.entries(aiResponses)) {
+    if (q.includes(key.split(' ')[1]) || q.includes(key.split(' ')[0])) {
+      return value;
+    }
+  }
+  const fallbacks = [
+    "That's a great question. In short: crypto is a rapidly evolving space, and the best approach is to start with first principles — understand the technology before the price action. What specific aspect would you like me to explain in more detail?",
+    "I want to give you an accurate answer on that. Could you be a bit more specific? For example, are you curious about the technical side, the investment angle, or the regulatory landscape?",
+    "Good question. This topic has a lot of nuance. I'd recommend starting with understanding how blockchains achieve consensus, then moving up to how that underpins the specific concept you're asking about. Want me to break down consensus mechanisms first?"
+  ];
+  return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+}
+
+function addMessage(text, isUser) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + (isUser ? 'user' : 'ai');
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.textContent = '';
+  const time = document.createElement('div');
+  time.className = 'msg-time';
+  time.textContent = 'just now';
+  div.appendChild(bubble);
+  div.appendChild(time);
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  if (!isUser) {
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i < text.length) { bubble.textContent += text[i]; i++; msgs.scrollTop = msgs.scrollHeight; }
+      else clearInterval(interval);
+    }, 18);
+  } else {
+    bubble.textContent = text;
+  }
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chatMessages');
+  const typing = document.createElement('div');
+  typing.className = 'msg ai';
+  typing.id = 'typingIndicator';
+  typing.innerHTML = '<div class="typing-indicator visible"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function hideTyping() {
+  const t = document.getElementById('typingIndicator');
+  if (t) t.remove();
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addMessage(text, true);
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    addMessage(getAIResponse(text), false);
+  }, 1200 + Math.random() * 800);
+}
+
+function sendChip(btn) {
+  const text = btn.textContent;
+  addMessage(text, true);
+  showTyping();
+  setTimeout(() => {
+    hideTyping();
+    addMessage(getAIResponse(text), false);
+  }, 1200 + Math.random() * 800);
+}
+
+// ===================== QUIZ =====================
+const quizData = [
+  {
+    q: "What is the maximum supply of Bitcoin?",
+    options: ["21 million BTC", "100 million BTC", "Unlimited", "1 billion BTC"],
+    answer: 0,
+    explanation: "Bitcoin's protocol caps supply at exactly 21 million coins, enforced by the code itself — no authority can change this."
+  },
+  {
+    q: "What does 'private key' refer to in crypto?",
+    options: ["Your exchange password", "A secret code that proves ownership and authorizes transactions", "The wallet's public address", "A PIN for hardware wallets"],
+    answer: 1,
+    explanation: "A private key is cryptographic proof of ownership. Anyone with your private key can spend your crypto — guard it absolutely."
+  },
+  {
+    q: "What is a smart contract?",
+    options: ["A legal document on paper", "A self-executing program that runs on a blockchain", "A subscription agreement with an exchange", "A type of crypto hardware wallet"],
+    answer: 1,
+    explanation: "Smart contracts are code that runs on blockchain networks automatically when predefined conditions are met — no intermediary needed."
+  },
+  {
+    q: "What is 'proof of stake' consensus?",
+    options: ["Mining with GPUs", "Validators lock up cryptocurrency as collateral to earn block rewards", "A government-issued certificate", "Storing coins offline"],
+    answer: 1,
+    explanation: "In Proof of Stake, validators stake (lock) their own crypto as collateral. This replaces energy-intensive mining and is used by Ethereum."
+  },
+  {
+    q: "What does 'DeFi' stand for?",
+    options: ["Digital Finance", "Decentralized Finance", "Deferred Financial Instrument", "Distributed Fiat Integration"],
+    answer: 1,
+    explanation: "DeFi stands for Decentralized Finance — financial services built on blockchain protocols without banks or traditional intermediaries."
+  }
+];
+
+let quizState = { current: 0, score: 0, answered: false };
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if (quizState.current >= quizData.length) {
+    renderResult(container); return;
+  }
+  const q = quizData[quizState.current];
+  const letters = ['A', 'B', 'C', 'D'];
+  container.innerHTML = `
+    <div class="quiz-progress">
+      ${quizData.map((_, i) => `<div class="quiz-prog-dot ${i < quizState.current ? 'done' : i === quizState.current ? 'current' : ''}"></div>`).join('')}
+    </div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options">
+      ${q.options.map((opt, i) => `
+        <button class="quiz-option" onclick="selectOption(${i})" id="opt${i}">
+          <span class="quiz-option-letter">${letters[i]}</span>${opt}
+        </button>
+      `).join('')}
+    </div>
+    <div class="quiz-nav">
+      <div class="quiz-counter">Question ${quizState.current + 1} of ${quizData.length}</div>
+      <button class="btn-quiz" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+    </div>
+  `;
+  quizState.answered = false;
+}
+
+function selectOption(idx) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = quizData[quizState.current];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.disabled = true);
+  opts[idx].classList.add(idx === q.answer ? 'correct' : 'wrong');
+  if (idx !== q.answer) opts[q.answer].classList.add('correct');
+  if (idx === q.answer) quizState.score++;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+  quizState.current++;
+  renderQuiz();
+}
+
+function renderResult(container) {
+  const pct = Math.round((quizState.score / quizData.length) * 100);
+  const passed = pct >= 80;
+  container.innerHTML = `
+    <div class="quiz-result">
+      <div class="quiz-score">${pct}%</div>
+      <div class="quiz-result-text">${passed ? '🎉 Excellent work!' : quizState.score >= 3 ? '👍 Good effort!' : '📚 Keep learning!'}</div>
+      <p class="quiz-result-sub">You answered ${quizState.score} out of ${quizData.length} questions correctly.${passed ? ' You clearly have a solid foundation.' : ' Review the AI Mentor section to strengthen your understanding.'}</p>
+      <button class="btn-retry" onclick="resetQuiz()">Try Again</button>
+    </div>
+  `;
+  if (passed) spawnConfetti();
+}
+
+function resetQuiz() {
+  quizState = { current: 0, score: 0, answered: false };
+  renderQuiz();
+}
+renderQuiz();
+
+// ===================== CONFETTI =====================
+function spawnConfetti() {
+  const colors = ['#5B7FFF','#7B61FF','#a78bfa','#f7931a','#22c55e','#f59e0b','#ec4899'];
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.cssText = `
+        left: ${Math.random() * 100}vw;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        width: ${6 + Math.random() * 8}px;
+        height: ${6 + Math.random() * 8}px;
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+        animation-duration: ${2 + Math.random() * 2}s;
+        animation-delay: ${Math.random() * 0.5}s;
+      `;
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 4000);
+    }, i * 30);
+  }
+}
+
+// ===================== NEWSLETTER =====================
+function handleSubscribe() {
+  const email = document.getElementById('newsletterEmail').value.trim();
+  const msg = document.getElementById('newsletterMsg');
+  if (!email || !email.includes('@')) {
+    msg.textContent = 'Please enter a valid email address.';
+    msg.style.color = 'var(--red)';
+    return;
+  }
+  msg.textContent = '✓ You\'re in! Watch your inbox for your first edition.';
+  msg.style.color = 'var(--green)';
+  document.getElementById('newsletterEmail').value = '';
+}
+</script>
+</body>
+</html>
